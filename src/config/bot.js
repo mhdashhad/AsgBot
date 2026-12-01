@@ -1,4 +1,9 @@
 import { logger } from '../utils/logger.js';
+import { DefaultWebSocketManagerOptions } from 'discord.js';
+
+// Undocumented Discord gateway workaround: request the Android client label.
+// This may stop working if Discord or discord.js changes its gateway behavior.
+DefaultWebSocketManagerOptions.identifyProperties.browser = 'Discord Android';
 
 export const botConfig = {
   // =========================
@@ -23,9 +28,9 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "Custom Status", // required by Discord API, not shown in the client
-        state: "🔥how are you guyse",     // this is what people actually see
-        type: 4,               // Custom
+        name: "me made by ashhad",
+        type: 1, // Streaming
+        url: "https://www.twitch.tv/your_channel",
       },
     ],
   },
@@ -622,10 +627,10 @@ export function getDefaultApplicationQuestions() {
 }
 
 export function getColor(path, fallback = "#99AAB5") {
-  
+
   if (typeof path === "number") return path;
   if (typeof path === "string" && path.startsWith("#")) {
-    
+
     return parseInt(path.replace("#", ""), 16);
   }
   const result = path
@@ -634,7 +639,7 @@ export function getColor(path, fallback = "#99AAB5") {
       (obj, key) => (obj && obj[key] !== undefined ? obj[key] : fallback),
       botConfig.embeds.colors,
     );
-  
+
   if (typeof result === "string" && result.startsWith("#")) {
     return parseInt(result.replace("#", ""), 16);
   }
