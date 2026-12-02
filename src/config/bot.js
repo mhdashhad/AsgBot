@@ -28,7 +28,7 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "me made by ashhad",
+        name: "Developed by Ashhad",
         type: 1, // Streaming
         url: "https://www.twitch.tv/your_channel",
       },
